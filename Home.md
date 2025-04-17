@@ -1,7 +1,7 @@
 Welcome to the OpenWrtBuildAny wiki!
  # 小白的自述：
  # 1.安装本地依赖，系统ubuntu22.04
-LEDE的建议：
+## LEDE的建议：
 apt-get update
 sudo apt install -y ack antlr3 asciidoc autoconf automake autopoint binutils bison build-essential \
 bzip2 ccache clang cmake cpio curl device-tree-compiler flex gawk gcc-multilib g++-multilib gettext \
@@ -14,45 +14,40 @@ sudo apt-get install binutils bzip2 diff find flex gawk gcc-6+ getopt grep insta
 make4.1+ perl python3.7+ rsync subversion unzip which
  # 2.拉取源代
 输入代码：git clone (openwrt的源码，注意空格)，b指定的分支，没有指定tag，如要tag,用-b v24.10.0
-a.git clone https://www.github.com/openwrt/openwrt -b openwrt-24.10
-b.这是用代理来克隆，目前失效，去找找“github加速“
+## a.git clone https://www.github.com/openwrt/openwrt -b openwrt-24.10
+## b.这是用代理来克隆，目前失效，去找找“github加速“
 git clone https://www.bgithub.xyz/openwrt/openwrt -b openwrt-24.10
-c.LEDE L大的源码
+## c.LEDE L大的源码
 git clone https://github.com/coolsnowwolf/lede.git 
-d.南京大学的镜像，速度好，不用代理
+## d.南京大学的镜像，速度好，不用代理
 git clone https://git.nju.edu.cn/nju/openwrt.git
-结果提示：
+## 结果提示：
 正在克隆到lede........
     .
-e.切换分支，一般选择最新的稳定版本：
+## e.切换分支，一般选择最新的稳定版本：
 下载克隆后在目录openwrt或lede下使用：
  git branch -a#没用过
- 这是切换到 v24.10.0稳定版的方法，适用yml，语法稍微调整
+ ## 这是切换到 v24.10.0稳定版的方法，适用yml，语法稍微调整
  git tag
  git checkout v24.10.0
 
 .   
  # 5、进入源码目录
 输入代码：cd lede或openwrt
-6、添加部分插件
+# 6、添加部分插件
 添加部分插件源，以添加Helloword插件为例，不需要的可跳过这步。
 
- # 6.1、修改lede目录下feeds默认配置
-进源码目录lede或openwrt双击打开feeds.conf.default
-或
-输入代码：vi feeds.conf.default
-小技巧：按i进行编译，拷贝进去后esc退出编译，注意前面没有#号，输入:wq回车退出 *前面没有#为可执行，前面有 #为不可执行。
- # 6.2、追加源地址
-所在的目录下执行
-a.sed -i "/helloworld/d" "feeds.conf.default"
+ ## 6.2、追加源地址
+所在的目录下
+### a.sed -i "/helloworld/d" "feeds.conf.default"
 echo "src-git helloworld https://github.com/fw876/helloworld.git" >> "feeds.conf.default"
 
-b.输入代码：src-git helloworld (hellowrld插件地址，注意空格)
- c.sed -i '$a src-git smpackage https://github.com/kenzok8/small-package' feeds.conf.default
-d.sed -i '$a src-git smopenwrt https://github.com/kenzok8/openwrt-packages' feeds.conf.default
-e.sed -i '$a src-git sm https://github.com/kenzok8/small' feeds.conf.default
-f.src-git smailpackages https://github.com/kenzok8/small-package.git
-e.或copy下面的内容到feeds.conf.defaulte,注意不能同名。
+### b.输入代码：src-git helloworld (hellowrld插件地址，注意空格)
+ ### c.sed -i '$a src-git smpackage https://github.com/kenzok8/small-package' feeds.conf.default
+### d.sed -i '$a src-git smopenwrt https://github.com/kenzok8/openwrt-packages' feeds.conf.default
+### e.sed -i '$a src-git sm https://github.com/kenzok8/small' feeds.conf.default
+### f.src-git smailpackages https://github.com/kenzok8/small-package.git
+### e.或copy下面的内容到feeds.conf.defaulte,注意不能同名。
 src-git kenzo https://github.com/kenzok8/openwrt-packages
 src-git small https://github.com/kenzok8/small.git
 src-git nas https://github.com/linkease/nas-packages.git
@@ -61,7 +56,7 @@ src-git passwall_packages https://github.com/xiaorouji/openwrt-passwall-packages
 src-git helloworld https://github.com/fw876/helloworld.git    
 src-git diskman https://github.com/lisaac/luci-app-diskman.git.
 src-git opentopd  https://github.com/sirpdboy/sirpdboy-package#包含poweroff,advance       set,filemange.fileassistan等 
-f.别样的加添单一个软件方法 #不好用
+### f.别样的加添单一个软件方法 #不好用
    git clone https://github.com/sirpdboy/luci-app-partexp.git package/luci-app-partexp
 
 
@@ -77,10 +72,10 @@ git config --global http.lowSpeedLimit 1000
   a.如果要 清除 git config --global –unset-all
    git config --global -edit
 
- # 6.3、删除旧配置
+ ## 6.3、删除旧配置
 在进行二次编译时要用
 输入代码：rm -rf ./tmp && rm -rf .config
- # 6.4、清理 feeds
+ ## 6.4、清理 feeds
 
 输入代码：./scripts/feeds clean
  # 7、更新Feeds
@@ -102,8 +97,8 @@ luci-collention-opkg
 temnid-ttyd
 luci-app-ttyd
 select----save---exit
- # 生成的.config是隐藏文件，更名后上传到github的目录下就可使用
- # 关于时区等修改，用file大法。
+ ## 生成的.config是隐藏文件，更名后上传到github的目录下就可使用
+ ## 关于时区等修改，用file大法。
 在github下创建一个对应目录如：files/etc/config/wireless
 将无线网卡的设置按固件的格式内容copy进去，actions时就在yml里替换原始文件了。
 最后将二个文件上传到github目录，执行action的ymal,等1-2小时
@@ -130,7 +125,7 @@ set::::sed -i -e "s/set system\.@system$-1$\.zonename='UTC'/set system\.@system$
  # 11.仅x86小主机有效：
 编译丰富插件时，建议修改下面两项默认大小，留足插件空间。（ x86/64 ）！！！
 
-进入 Target Images
+## 进入 Target Images
 Target Images ---> (16) Kernel partition size (in MB) 默认是 (16) 建议修改 (256)
 
 Target Images ---> (160) Root filesystem partition size (in MB) 默认是 (160) 建议修改 (512)
